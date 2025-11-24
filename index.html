@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notion Pomodoro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-card">
+            <canvas id="confetti-canvas"></canvas>
+            <div class="tabs">
+                <button class="tab active" data-mode="pomodoro">Focus</button>
+                <button class="tab" data-mode="shortBreak">Short</button>
+                <button class="tab" data-mode="longBreak">Long</button>
+            </div>
+
+            <div class="timer-circle">
+                <svg class="progress-ring" width="260" height="260">
+                    <circle class="progress-ring__circle-bg" stroke="rgba(0,0,0,0.05)" stroke-width="8"
+                        fill="transparent" r="120" cx="130" cy="130" />
+                    <circle class="progress-ring__circle" stroke="#55534E" stroke-width="8" fill="transparent" r="120"
+                        cx="130" cy="130" />
+                </svg>
+                <div class="timer-display">
+                    <span id="minutes" contenteditable="true">25</span>:<span id="seconds"
+                        contenteditable="true">00</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="start-btn" class="btn-primary">Start</button>
+                <button id="reset-btn" class="btn-secondary">Reset</button>
+            </div>
+
+            <div class="stats">
+                <svg class="stats-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" fill="#55534E" />
+                </svg>
+                <span id="focus-time">0</span>m
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
